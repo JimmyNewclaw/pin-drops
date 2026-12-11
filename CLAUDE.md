@@ -16,7 +16,7 @@ Nick's own business site, https://pindrops.ca. Plain static HTML, no build step.
 - Voice is first person singular: Nick works alone.
 - One accent colour, Canada red `--accent: #d52b1e` (white text, 5.0:1), the same in light and dark. Used on solid buttons, the logo pin, review stars in the hero card and the footer maple leaf. Headings, bands, icons and the header stay neutral. Nick asked for red, not orange (December 11).
 - Light and dark mode: light is default, dark follows the device unless the visitor picks one with the header toggle (`js/site.js`, saved in localStorage, applied before paint by the inline head script on every page). Both dark blocks in `site.css` must stay identical.
-- The maple leaf path is shared by the logo, favicon, hero pin and footer. Change it everywhere at once.
+- The maple leaf path is shared by the logo, hero pin and footer (pins use `translate(5.2 9) scale(.176)`). Change it everywhere at once. The favicon is the red pin with a plain white dot, not the leaf: the leaf was unreadable at tab size (Nick, December 11).
 - `css/site.css` is cached for a year (`public/_headers`). Bump `?v=` on every page in the same commit as any CSS change.
 - `sitemap.xml` lists every public page. Add the page and the sitemap entry in the same commit.
 - Never link to a page that does not exist yet.
