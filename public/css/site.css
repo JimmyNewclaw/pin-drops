@@ -209,3 +209,82 @@ p { margin: 0 0 16px; }
   .group { padding: 22px; }
   .gcard { left: 5%; right: 5%; padding: 14px; }
 }
+
+/* Outline buttons stay neutral; only the main action is solid red */
+.btn-line { border: 1px solid var(--line); color: var(--ink); background: transparent; padding: 13px 20px; }
+.btn-line:hover { border-color: var(--muted); }
+.btn-small.btn-line { padding: 9px 14px; }
+.call-btn { display: inline-flex; align-items: center; gap: 7px; }
+.i-phone { width: 16px; height: 16px; fill: currentColor; }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; }
+.contact-intro p { color: var(--muted); }
+.form-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.contact-form { display: grid; gap: 16px; }
+.contact-form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-form input:not([type="checkbox"]), .contact-form select, .contact-form textarea {
+  width: 100%; font: inherit; font-weight: 400; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: transparent; }
+.hint { margin: -8px 0 0; font-size: 0.88rem; color: var(--muted); }
+.needs { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.needs legend { font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; padding: 0; }
+.chip { display: inline-flex !important; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span { display: inline-block; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; font-weight: 500; font-size: 0.92rem; }
+.chip input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.chip input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-error { margin: 0; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--accent); font-size: 0.95rem; }
+.btn-send { justify-self: start; min-width: 160px; cursor: pointer; border: 0; font-family: inherit; }
+.btn-send[disabled] { opacity: 0.7; cursor: wait; }
+.talk { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.talk p { margin: 0 0 12px; color: var(--muted); }
+.talk p a { color: var(--ink); font-weight: 600; }
+.talk-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Success screen */
+.sent { text-align: center; padding: 12px 0 4px; }
+.sent-check { width: 72px; height: 72px; margin: 0 auto 16px; display: block; }
+.sent-check circle { fill: var(--accent); transform-origin: center; animation: pop 0.35s ease-out both; }
+.sent-check path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 48; stroke-dashoffset: 48; animation: draw 0.35s 0.25s ease-out forwards; }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sent-check circle { animation: none; }
+  .sent-check path { animation: none; stroke-dashoffset: 0; }
+}
+.sent h3 { font-size: 1.4rem; outline: none; }
+.sent p { color: var(--muted); }
+.sent .talk-btns { justify-content: center; }
+
+@media (max-width: 900px) {
+  .contact { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 560px) {
+  .row2 { grid-template-columns: 1fr; }
+  .form-wrap { padding: 20px; }
+  .btn-send { justify-self: stretch; }
+  .talk-btns .btn, .sent .btn { flex: 1; text-align: center; }
+  .call-btn span { display: none; }
+  .call-btn { padding: 9px 11px !important; }
+}
+
+/* Header fit on phones */
+.brand span, .head-cta, .talk p a { white-space: nowrap; }
+.head-cta .short { display: none; }
+@media (max-width: 560px) {
+  .top .wrap { padding: 0 14px; }
+  .top-row { gap: 10px; }
+  .top-actions { gap: 8px; }
+  .theme-btn { width: 38px; height: 38px; }
+  .head-cta .long { display: none; }
+  .head-cta .short { display: inline; }
+}
+@media (max-width: 360px) {
+  .brand span { display: none; }
+}

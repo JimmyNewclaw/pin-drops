@@ -1,10 +1,18 @@
 {
-  // Static site. Only ./public is served; repo notes at the root stay private.
+  // Static site plus one Worker route for the contact form.
+  // Only ./public is served; repo notes at the root stay private.
   "name": "pin-drops",
+  "main": "src/index.js",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "drop-trailing-slash"
-  }
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "nick.bullard001@gmail.com" }
+  ],
+  "observability": { "enabled": true }
 }
