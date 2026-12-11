@@ -20,6 +20,7 @@ Nick's own business site, https://pindrops.ca. Plain static HTML, no build step.
 - `css/site.css` is cached for a year (`public/_headers`). Bump `?v=` on every page in the same commit as any CSS change.
 - `sitemap.xml` lists every public page. Add the page and the sitemap entry in the same commit.
 - Never link to a page that does not exist yet.
+- `public/images/gbp/` holds JPGs used by the Google Business Profile (`pin-drops-logo.jpg` is the profile logo, uploaded December 11). Not linked from any page. Never rename or delete one: Google fetched it from that address.
 
 ## State
 
