@@ -20,7 +20,8 @@ Nick's own business site, https://pindrops.ca. Plain static HTML, no build step.
 - `css/site.css` is cached for a year (`public/_headers`). Bump `?v=` on every page in the same commit as any CSS change.
 - `sitemap.xml` lists every public page. Add the page and the sitemap entry in the same commit.
 - Never link to a page that does not exist yet.
-- `public/images/gbp/` holds JPGs used by the Google Business Profile (`pin-drops-logo.jpg` is the profile logo, uploaded December 11). Not linked from any page. Never rename or delete one: Google fetched it from that address.
+- `public/images/gbp/` holds JPGs used by the Google Business Profile (`pin-drops-logo.jpg` is the profile logo, uploaded December 11). Not linked from any page. Never rename or delete one: Google fetched it from that address. The same file is the `logo` in the home page schema.
+- `images/og-pin-drops.png` (1200 by 630) is the link preview image and `apple-touch-icon.png` (180) the phone home screen icon. Both use the leaf pin logo from ChatGPT (Nick's pick, December 11); the header and favicon keep the dot pin.
 
 ## State
 
