@@ -1,0 +1,10 @@
+{
+  // Static site. Only ./public is served; repo notes at the root stay private.
+  "name": "pin-drops",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  }
+}
