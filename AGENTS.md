@@ -13,12 +13,14 @@ Nick's own business site, https://pindrops.ca. Plain static HTML, no build step.
 
 - Follow the Project's Playbook (copy rules, web conventions, checks). No em-dashes anywhere.
 - Voice is first person singular: Nick works alone.
-- One accent colour (`--accent`, map-pin red) and it is used only on solid buttons and the favicon. Headings, bands and the header stay neutral.
+- One accent colour, Canada red `--accent: #d52b1e` (white text, 5.0:1), the same in light and dark. Used on solid buttons, the logo pin, review stars in the hero card and the footer maple leaf. Headings, bands, icons and the header stay neutral. Nick asked for red, not orange (December 11).
+- Light and dark mode: light is default, dark follows the device unless the visitor picks one with the header toggle (`js/site.js`, saved in localStorage, applied before paint by the inline head script on every page). Both dark blocks in `site.css` must stay identical.
+- The maple leaf path is shared by the logo, favicon, hero pin and footer. Change it everywhere at once.
 - `css/site.css` is cached for a year (`public/_headers`). Bump `?v=` on every page in the same commit as any CSS change.
 - `sitemap.xml` lists every public page. Add the page and the sitemap entry in the same commit.
 - Never link to a page that does not exist yet.
 
 ## State
 
-- December 11, 2026: one page (home) plus 404. Contact is email only: no phone and no form yet.
+- December 11, 2026: one page (home) plus 404. Sections: hero with a map card illustration, services in four groups (Google, websites, social, AI and automation), switch off paid builders, not-to-buy, pricing, contact. Contact is email only: no phone and no form yet.
 - Open: Search Console, GA4, Bing Webmaster Tools, Google Business Profile, case studies (need each client's okay to show their site).
