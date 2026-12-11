@@ -49,7 +49,7 @@
       a.href = "mailto:info@pindrops.ca";
       a.textContent = "info@pindrops.ca";
       errBox.appendChild(a);
-      errBox.appendChild(document.createTextNode(" or call 905-960-0622."));
+      errBox.appendChild(document.createTextNode(" or call 905-960-4770."));
     }
     errBox.hidden = false;
   }
@@ -61,7 +61,7 @@
       '<svg class="sent-check" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36"/><path d="M22 37l9 9 19-20"/></svg>' +
       '<h3 tabindex="-1"></h3>' +
       "<p>I'll look at how you show up on Google and get back to you.</p>" +
-      '<div class="talk-btns"><a class="btn btn-line" href="tel:+19059600622">Call me</a><a class="btn btn-line" href="sms:+19059600622">Text me</a></div>';
+      '<div class="talk-btns"><a class="btn btn-line" href="tel:+19059604770">Call me</a><a class="btn btn-line" href="sms:+19059604770">Text me</a></div>';
     wrap.querySelector("h3").textContent = first ? "Thanks, " + first + ". I have your message." : "Thanks. I have your message.";
     var box = form.parentNode;
     box.replaceChild(wrap, form);
