@@ -20,7 +20,7 @@ Nick's own business site, https://pindrops.ca. Plain static HTML, no build step.
 - `css/site.css` is cached for a year (`public/_headers`). Bump `?v=` on every page in the same commit as any CSS change.
 - `sitemap.xml` lists every public page. Add the page and the sitemap entry in the same commit.
 - Never link to a page that does not exist yet.
-- `public/images/gbp/` holds JPGs used by the Google Business Profile. Not linked from any page. Never rename or delete one: Google fetched it from that address. `pin-drops-logo-2.jpg` (800 by 800, red dot pin on ink, December 12) is the current profile logo and the `logo` in the home page schema; `pin-drops-logo.jpg` (leaf pin, December 11) is the old one, kept.
+- `public/images/gbp/` holds JPGs used by the Google Business Profile. Not linked from any page. Never rename or delete one: Google fetched it from that address. `pin-drops-logo-2.jpg` (800 by 800, red dot pin on ink, December 12) is the current profile logo and the `logo` in the home page schema; `pin-drops-logo.jpg` (leaf pin, December 11) is the old one, kept. `pin-drops-cover.jpg` (1280 by 720, wordmark on ink, December 13) is the profile cover photo.
 - `images/og-pin-drops-2.png` (1200 by 630, December 12) is the link preview image: the retro wordmark on ink. `apple-touch-icon.png` (180) is the red dot pin on ink. The favicon stays the red dot pin (Nick, December 12: keep the dot, no P monogram). The old `images/og-pin-drops.png` (leaf pin) is kept, unlinked, so shared links already cached do not break.
 
 ## State
