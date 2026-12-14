@@ -8,7 +8,7 @@
   --card: #ffffff;
   --ink: #1b1d21;
   --muted: #555a61;
-  --line: #e3ded4;
+  --line: rgba(27, 29, 33, 0.12);
   --map: #ece7dd;
   --road: #ffffff;
   --road-minor: #f6f2ea;
@@ -26,7 +26,7 @@
   --card: #1f2227;
   --ink: #f2efea;
   --muted: #b3afa7;
-  --line: #2d3137;
+  --line: rgba(242, 239, 234, 0.16);
   --map: #23272c;
   --road: #343940;
   --road-minor: #2b2f35;
@@ -45,7 +45,7 @@
     --card: #1f2227;
     --ink: #f2efea;
     --muted: #b3afa7;
-    --line: #2d3137;
+    --line: rgba(242, 239, 234, 0.16);
     --map: #23272c;
     --road: #343940;
     --road-minor: #2b2f35;
