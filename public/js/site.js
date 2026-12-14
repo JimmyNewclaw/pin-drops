@@ -30,6 +30,35 @@
   if (!form) return;
   var errBox = form.querySelector(".form-error");
   var btn = form.querySelector(".btn-send");
+  var label = btn.querySelector(".btn-label");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // The send button's words slide out and the new ones slide in.
+  function setLabel(text) {
+    if (!label || still.matches) { (label || btn).textContent = text; return; }
+    label.classList.remove("in");
+    label.classList.add("out");
+    setTimeout(function () {
+      label.textContent = text;
+      label.classList.remove("out");
+      void label.offsetWidth;
+      label.classList.add("in");
+    }, 140);
+  }
+
+  // A missed field shakes once, so the message is noticed on a phone.
+  function shake(el) {
+    el.classList.remove("shake");
+    void el.offsetWidth;
+    el.classList.add("shake");
+  }
+  function flag(field) {
+    field.setAttribute("aria-invalid", "true");
+    field.addEventListener("input", function clear() {
+      field.removeAttribute("aria-invalid");
+      field.removeEventListener("input", clear);
+    });
+  }
 
   // Keep ad tracking for the whole visit.
   try {
@@ -52,6 +81,7 @@
       errBox.appendChild(document.createTextNode(" or call 905-960-4770."));
     }
     errBox.hidden = false;
+    shake(errBox);
   }
 
   function success(first) {
@@ -76,9 +106,10 @@
     errBox.hidden = true;
     var f = form.elements;
     var name = f.name.value.trim();
-    if (!name) { showError("Please add your name."); f.name.focus(); return; }
+    if (!name) { showError("Please add your name."); flag(f.name); f.name.focus(); return; }
     if (!f.phone.value.trim() && !f.email.value.trim()) {
       showError("Please add a phone number or an email so I can reply.");
+      flag(f.phone); flag(f.email);
       f.phone.focus();
       return;
     }
@@ -97,23 +128,41 @@
       needs: Array.prototype.map.call(form.querySelectorAll('input[name="needs"]:checked'), function (c) { return c.value; })
     };
     btn.disabled = true;
-    btn.textContent = "Sending";
+    setLabel("Sending");
     fetch("/api/contact", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(data)
     }).then(function (res) {
       return res.json().catch(function () { return { ok: false }; }).then(function (body) {
-        if (res.ok && body.ok) { success(name.split(/\s+/)[0]); return; }
+        if (res.ok && body.ok) {
+          setLabel("Sent");
+          setTimeout(function () { success(name.split(/\s+/)[0]); }, still.matches ? 0 : 650);
+          return;
+        }
         if (res.status === 422 && body.error) { showError(body.error); }
         else { showError("That didn't go through.", true); }
         btn.disabled = false;
-        btn.textContent = "Send";
+        setLabel("Send");
       });
     }).catch(function () {
       showError("That didn't go through.", true);
       btn.disabled = false;
-      btn.textContent = "Send";
+      setLabel("Send");
     });
   });
+})();
+
+// The monthly price pops in the first time it is seen.
+(function () {
+  var el = document.querySelector(".pop-num");
+  if (!el || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  el.classList.add("ready");
+  var seen = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    el.classList.add("go");
+    seen.disconnect();
+  }, { threshold: 0.6 });
+  seen.observe(el);
 })();

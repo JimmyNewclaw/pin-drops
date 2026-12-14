@@ -290,3 +290,35 @@ p { margin: 0 0 16px; }
   .brand span { display: none; }
   .wordmark { height: 20px; }
 }
+
+/* Motion (December 13, 2026). Everything still works and reads the same with
+   reduced motion: the animations are only added under no-preference. */
+.map-ripple { position: absolute; left: calc(44% + 3px); top: calc(30% + 50px); width: 40px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+.chip span { display: inline-flex; align-items: center; }
+.chip-check { width: 0; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; }
+.chip input:checked + span .chip-check { width: 14px; margin-right: 6px; stroke-dashoffset: 0; }
+.pop-num { display: inline-block; white-space: nowrap; }
+.btn-send { overflow: hidden; }
+.btn-label { display: inline-block; }
+.contact-form [aria-invalid="true"] { border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .map-pin { transform-origin: 50% 100%; animation: pin-drop 0.7s 0.25s cubic-bezier(.3,.7,.4,1) both; }
+  .map-ripple { animation: pin-ripple 0.7s 0.65s ease-out forwards; }
+  .chip-check { transition: width 0.18s ease, margin 0.18s ease, stroke-dashoffset 0.25s 0.08s ease-out; }
+  .pop-num.ready { opacity: 0; }
+  .pop-num.go { animation: num-pop 0.55s cubic-bezier(.3,1.5,.5,1) both; }
+  .btn-label.out { transition: transform 0.14s ease-in, opacity 0.14s ease-in; transform: translateY(-110%); opacity: 0; }
+  .btn-label.in { animation: label-in 0.2s ease-out both; }
+  .shake { animation: shake 0.38s ease-in-out; }
+}
+@keyframes pin-drop {
+  0% { transform: translateY(-160px); opacity: 0; }
+  55% { transform: translateY(0); opacity: 1; }
+  72% { transform: translateY(-12px) scaleY(1.03); }
+  86% { transform: translateY(0) scaleY(0.97); }
+  100% { transform: none; }
+}
+@keyframes pin-ripple { from { transform: scale(0.3); opacity: 0.8; } to { transform: scale(1.8); opacity: 0; } }
+@keyframes num-pop { 0% { transform: translateY(0.6em) scale(0.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes label-in { from { transform: translateY(110%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
