@@ -170,7 +170,7 @@ p { margin: 0 0 16px; }
 .group { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
 .g-icon { width: 30px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; margin-bottom: 12px; }
 .group ul { list-style: none; margin: 0; padding: 0; }
-.group li { color: var(--muted); padding: 10px 0; border-top: 1px solid var(--line); }
+.group li { color: var(--ink); font-weight: 500; padding: 10px 0; border-top: 1px solid var(--line); }
 .group li:first-child { border-top: 0; padding-top: 0; }
 .group li strong { color: var(--ink); }
 
