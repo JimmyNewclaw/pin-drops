@@ -310,6 +310,11 @@ p { margin: 0 0 16px; }
   .btn-label.out { transition: transform 0.14s ease-in, opacity 0.14s ease-in; transform: translateY(-110%); opacity: 0; }
   .btn-label.in { animation: label-in 0.2s ease-out both; }
   .shake { animation: shake 0.38s ease-in-out; }
+  .shimmer.go {
+    background: linear-gradient(100deg, var(--ink) 40%, color-mix(in srgb, var(--ink) 30%, var(--bg)) 50%, var(--ink) 60%) 100% 0 / 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 1.5s 0.2s ease-in-out 3 both;
+  }
 }
 @keyframes pin-drop {
   0% { transform: translateY(-160px); opacity: 0; }
@@ -321,4 +326,5 @@ p { margin: 0 0 16px; }
 @keyframes pin-ripple { from { transform: scale(0.3); opacity: 0.8; } to { transform: scale(1.8); opacity: 0; } }
 @keyframes num-pop { 0% { transform: translateY(0.6em) scale(0.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes label-in { from { transform: translateY(110%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes shimmer { to { background-position: 0 0; } }
 @keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }

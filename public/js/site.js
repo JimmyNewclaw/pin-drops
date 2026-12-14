@@ -153,16 +153,19 @@
   });
 })();
 
-// The monthly price pops in the first time it is seen.
+// The monthly price pops in, and "AI" shimmers, the first time each is seen.
 (function () {
-  var el = document.querySelector(".pop-num");
-  if (!el || !("IntersectionObserver" in window)) return;
+  // The shimmer runs three passes, then stops on plain ink.
+  if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  el.classList.add("ready");
+  var pop = document.querySelector(".pop-num");
+  if (pop) pop.classList.add("ready");
   var seen = new IntersectionObserver(function (entries) {
-    if (!entries[0].isIntersecting) return;
-    el.classList.add("go");
-    seen.disconnect();
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("go");
+      seen.unobserve(e.target);
+    });
   }, { threshold: 0.6 });
-  seen.observe(el);
+  document.querySelectorAll(".pop-num, .shimmer").forEach(function (el) { seen.observe(el); });
 })();
