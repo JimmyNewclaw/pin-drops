@@ -6,6 +6,7 @@
   --bg: #faf8f4;
   --band: #f2eee7;
   --card: #ffffff;
+  --card-raised: #ffffff;
   --ink: #1b1d21;
   --muted: #555a61;
   --line: rgba(27, 29, 33, 0.12);
@@ -24,6 +25,7 @@
   --bg: #131518;
   --band: #1a1d21;
   --card: #1f2227;
+  --card-raised: #2c3036;
   --ink: #f2efea;
   --muted: #b3afa7;
   --line: rgba(242, 239, 234, 0.16);
@@ -43,6 +45,7 @@
     --bg: #131518;
     --band: #1a1d21;
     --card: #1f2227;
+    --card-raised: #2c3036;
     --ink: #f2efea;
     --muted: #b3afa7;
     --line: rgba(242, 239, 234, 0.16);
@@ -154,7 +157,7 @@ p { margin: 0 0 16px; }
 .map-pin { position: absolute; left: 44%; top: 30%; width: 46px; height: 59px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.25)); }
 .gcard {
   position: absolute; left: 8%; right: 8%; bottom: 0;
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  background: var(--card-raised); border: 1px solid var(--line); border-radius: 14px;
   box-shadow: var(--shadow); padding: 16px 18px;
 }
 .gcard p { margin: 0; }
