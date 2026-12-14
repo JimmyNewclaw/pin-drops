@@ -226,7 +226,7 @@ p { margin: 0 0 16px; }
 .contact-form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .contact-form input:not([type="checkbox"]), .contact-form select, .contact-form textarea {
-  width: 100%; font: inherit; font-weight: 400; color: var(--ink);
+  width: 100%; font: inherit; font-size: 1rem; font-weight: 400; color: var(--ink);
   background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px;
 }
 .contact-form textarea { resize: vertical; }
