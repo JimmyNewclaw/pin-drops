@@ -331,3 +331,15 @@ p { margin: 0 0 16px; }
 @keyframes label-in { from { transform: translateY(110%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes shimmer { to { background-position: 0 0; } }
 @keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+
+/* FAQ (December 16, 2026, Nick): questions open on a tap. Native details and
+   summary, no script; answers stay in the source and the FAQPage schema. */
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; position: relative; padding: 16px 40px 16px 0; font-weight: 700; font-size: 1.1rem; line-height: 1.3; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 1.6rem; font-weight: 400; color: var(--accent); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.faq details p { color: var(--muted); }
+.faq details p:last-child { padding-bottom: 8px; }
